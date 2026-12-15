@@ -1,4 +1,4 @@
-# pdf2pod — AI Research Podcast Workflow
+# pdf2pod — AI Podcast Workflow
 
 Turn research papers, arXiv/DOI links, local PDF folders, or a Google Sheets reading tracker into private, single-narrator British English audio essays—with source-verified evidence ledgers, optional independent critical assessment, resumable audio checkpoints, and **Free Tier Gemini TTS** narration.
 
