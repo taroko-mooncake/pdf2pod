@@ -1,0 +1,10 @@
+{
+  "drive_folder_id": "",
+  "spreadsheet_id": "",
+  "tracker_tab": "Tracker",
+  "queue_tab": "Queue",
+  "default_length": "medium",
+  "weekly_mode": "synthesis",
+  "weekly_length": "long",
+  "voice": "Kore"
+}

@@ -1,0 +1,11 @@
+# Per-user configuration (contains personal Drive/Sheets IDs)
+config.json
+
+# Local job working directories, downloads, checkpoints, and rendered audio
+jobs/
+*.pcm
+*.mp3
+*.tmp
+__pycache__/
+*.pyc
+.env
