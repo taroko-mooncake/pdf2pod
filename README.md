@@ -130,3 +130,9 @@ Fill in `<YOUR_TIMEZONE>`, `<DRIVE_FOLDER_ID>`, and `<SPREADSHEET_ID>` and paste
 - **API key errors (`HTTP 400 API_KEY_INVALID` / `403`)**: `scripts/podcast.py` reads `GEMINI_TTS_RAW_KEY` first, then `GEMINI_API_KEY`, and sends it only to `generativelanguage.googleapis.com`. Run `python3 scripts/podcast.py check` to test authentication without spending TTS quota. In cloud environments where a proxy-swapped HTTP secret isn't injected on `x-goog-api-key`, use a raw secret named `GEMINI_TTS_RAW_KEY`.
 - **Publisher anti-bot gates (e.g., Nature / ScienceDirect)**: Some publisher PDF URLs return an HTML challenge instead of a PDF. The workflow never bypasses CAPTCHAs or bot checks and never narrates an abstract as a full paper—download the PDF manually and pass the local file or private Drive link instead.
 - **Privacy & secrets**: Never commit `config.json`, `.env`, or API keys to Git. All generated Drive files remain private (`Shared: false`).
+
+---
+
+## License
+
+Released under the [MIT License](LICENSE).
