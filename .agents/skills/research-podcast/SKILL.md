@@ -14,8 +14,9 @@ This workflow supports two storage modes—pick whichever matches the user's set
 1. **Local / Standalone Mode (works with any AI tool—no Google plugins required)**
    - Store each job in a local directory under `jobs/<job_id>/` containing `source_manifest.json`, `evidence_ledger.md`, `transcript.md`, `spoken.txt`, `.pcm` checkpoints, and final `episode.mp3`.
    - Maintain a lightweight local log (`jobs/queue.json`) with the same batch fields if Google Sheets is not configured.
-2. **Google Drive & Native Google Sheets Mode (optional cloud sync & weekly tracker)**
-   - Works with any agent that has Google Drive and Google Sheets tools (such as Antigravity `gdrive`/`gsheets` CLIs, MCP servers for Google Workspace, or Google API scripts).
+2. **Google Drive & Native Google Sheets Mode (cross-platform cloud sync & weekly tracker)**
+   - Works across **Claude**, **ChatGPT / Codex**, **Google Antigravity**, or any agent connected to Google Drive / Google Sheets (via built-in Google Drive connectors, Google Workspace MCP servers, or CLI plugins such as `gdrive`/`gsheets`).
+   - If your platform's Google Drive connector is **read-only** (common in web connectors), use it to read PDFs and `Tracker` links from Drive while saving `transcript.md`, `spoken.txt`, `.pcm` checkpoints, and `episode.mp3` locally under `jobs/<job_id>/` (or pair with a write-enabled Google Workspace MCP / CLI for automated MP3 upload and `Processed = TRUE` writeback).
    - Per-user IDs live in `config.json` at the repo root (gitignored; see `config.example.json`):
      - `drive_folder_id`: Private Drive folder for episodes, transcripts, and checkpoints (default name: `pdf2pod`).
      - `spreadsheet_id`: Native Google Sheet with a `Tracker` tab (`Date`, `PDF link`, `Processed`) and a `Queue` tab (17 protocol columns).

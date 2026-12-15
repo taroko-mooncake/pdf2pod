@@ -12,4 +12,4 @@ Follow the full workflow instructions in [`.agents/skills/research-podcast/SKILL
   python3 scripts/podcast.py render jobs/<job_name> Kore
   ```
 - Set `GEMINI_API_KEY` in your shell environment (Free Tier Gemini project with no billing). Never commit `config.json`, `.env`, or API keys.
-- If Google Drive/Sheets MCP servers are not connected, default to **Local / Standalone Mode** under `jobs/<job_name>/`.
+- Connect Google Drive / Google Sheets via Claude's built-in Google Drive connector or a Google Workspace MCP server to pull PDFs and tracker rows directly from Drive (falling back to **Local / Standalone Mode** under `jobs/<job_name>/` for audio rendering or when Drive access is read-only).

@@ -54,12 +54,12 @@ Works with **any AI assistant** for paper analysis and script writing (**Claude 
 4. Ask your AI assistant:
    > Follow `.agents/skills/research-podcast/SKILL.md` in Local Mode. Read `https://arxiv.org/pdf/2206.07697`, build the evidence ledger and verified medium script in `jobs/mace/`, and render `episode.mp3` with `python3 scripts/podcast.py render jobs/mace Kore`.
 
-### 2. Claude.ai / ChatGPT Web (No Terminal in Chat)
+### 2. Claude.ai / ChatGPT Web (with Google Drive Connector or File Upload)
 
-1. Upload `.agents/skills/research-podcast/SKILL.md` together with your PDF(s) into a Claude or ChatGPT conversation and ask:
-   > Follow the attached `SKILL.md` (Write for the ear + Verify before narration). Produce an `evidence_ledger.md`, `transcript.md`, and a clean `spoken.txt` (sections of 180–300 words separated by `---PART---`, no links or markdown).
-2. Save the generated `spoken.txt` locally into a folder such as `jobs/my-paper/spoken.txt`.
-3. Render the MP3 locally using your Free Tier Gemini API key (loops once per `---PART---` with automatic `.pcm` checkpointing and polite pacing):
+1. Connect **Google Drive** in Claude or ChatGPT settings (so it can read your `pdf2pod` Drive folder and `Tracker` Google Sheet directly), **or** upload your PDF(s) directly in chat alongside `.agents/skills/research-podcast/SKILL.md`.
+2. Ask Claude or ChatGPT:
+   > Follow the attached `SKILL.md` (Write for the ear + Verify before narration). Read the pending PDFs from my `pdf2pod` Google Drive folder / `Tracker` sheet (or the attached PDFs) and produce an `evidence_ledger.md`, `transcript.md`, and a clean `spoken.txt` (sections of 180–300 words separated by `---PART---`, no links or markdown).
+3. Save the generated `spoken.txt` locally into a folder such as `jobs/my-paper/spoken.txt` (or let a write-capable Drive/MCP integration save it directly) and render the MP3 with your Free Tier Gemini API key:
    ```bash
    export GEMINI_API_KEY="your-free-tier-gemini-api-key"
    while [ ! -f jobs/my-paper/episode.mp3 ]; do
@@ -69,7 +69,7 @@ Works with **any AI assistant** for paper analysis and script writing (**Claude 
    ```
    If you hit a Free Tier daily quota limit (`HTTP 429`), every completed `.pcm` part is already saved—re-run the exact same loop after your quota resets and it resumes from the first missing part.
 
-### 3. Google Antigravity (Cloud Agents + Automatic Drive & Sheets)
+### 3. Google Antigravity (Cloud Agents + Full Drive & Sheets Read/Write)
 
 1. Attach a fork/copy of this repo to an Antigravity project (`.agents/environment.json` auto-installs `ffmpeg` and `poppler-utils`, and `.agents/skills/research-podcast/SKILL.md` loads automatically).
 2. Connect the **Google Drive (`gdrive`)** and **Google Sheets (`gsheets`)** plugins in **Customizations → Plugins**.
@@ -95,16 +95,24 @@ Works across Claude, ChatGPT, Codex, and Antigravity:
 
 ---
 
-## Optional: Native Google Sheets Weekly Tracker & Scheduling
+## Google Drive & Native Google Sheets Tracker (Cross-Platform)
 
-If your AI tool has Google Drive & Google Sheets access (Antigravity plugins, or Google Drive/Sheets MCP servers in Claude/ChatGPT), you can maintain a native Google Sheet (`pdf2pod`) with two tabs:
+Claude, ChatGPT, and Google Antigravity can all connect to Google Drive to read PDFs and your `pdf2pod` Google Sheet:
+
+| Platform | Drive / Sheets Connection | Capabilities |
+|---|---|---|
+| **Claude / Claude Code** | Built-in **Google Drive** connector or **Google Workspace MCP** | Read PDFs & `Tracker` rows via connector; full upload & `Processed = TRUE` writeback with a write-enabled MCP server (or save locally if read-only) |
+| **ChatGPT / Codex** | Built-in **Google Drive** connector or **Google Workspace MCP** | Read PDFs & `Tracker` rows via connector; full upload & `Processed = TRUE` writeback with a write-enabled MCP server (or save locally if read-only) |
+| **Google Antigravity** | Built-in **`gdrive` & `gsheets`** OAuth plugins | End-to-end cloud read/write: binary `.mp3`/`.pcm` checkpoint upload, private permissions verification, `Queue` logging, and `Processed = TRUE` updates |
+
+Create one native Google Sheet (`pdf2pod`) inside your private `pdf2pod` Drive folder with two tabs:
 - **`Tracker`**: `Date | PDF link | Processed` (paste links here; leave `Processed` blank or `FALSE`)
 - **`Queue`**: operational log for batch state, checkpoint folders, durations, and private deliverable links
 
 Store your personal IDs in a local, gitignored `config.json` (copied from `config.example.json`).
 
-### Automated Weekly Schedule (Antigravity `/schedule`)
-Paste one of these prompts in Antigravity after filling in `<YOUR_TIMEZONE>`, `<DRIVE_FOLDER_ID>`, and `<SPREADSHEET_ID>`:
+### Automated Weekly Schedule
+If your platform supports scheduled tasks (Antigravity `/schedule`, ChatGPT scheduled tasks, Claude scheduled routines, or local `cron`), you can trigger the weekly batch automatically. For Antigravity, paste one of these prompts after filling in `<YOUR_TIMEZONE>`, `<DRIVE_FOLDER_ID>`, and `<SPREADSHEET_ID>`:
 
 - **One combined Long synthesis episode per week:**
   ```text
