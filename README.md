@@ -83,7 +83,9 @@ Works with **any AI assistant** for paper analysis and script writing (**Claude 
 
 Works across Claude, ChatGPT, Codex, and Antigravity:
 
-- **Single paper (~10 min Medium):**
+- **Quick first test — Short episode (~4 min, ~2–3 TTS requests):**
+  > Make a short podcast from `https://arxiv.org/pdf/2206.07697`
+- **Single paper — Medium episode (~10 min):**
   > Make a medium podcast from `https://arxiv.org/pdf/2206.07697`
 - **Multi-paper synthesis with independent critical assessment (~21 min Long):**
   > Synthesise these three papers into one long episode: `<url1>`, `<url2>`, `<url3>`
@@ -112,18 +114,13 @@ Create one native Google Sheet (`pdf2pod`) inside your private `pdf2pod` Drive f
 Store your personal IDs in a local, gitignored `config.json` (copied from `config.example.json`).
 
 ### Automated Weekly Schedule
-If your platform supports scheduled tasks (Antigravity `/schedule`, ChatGPT scheduled tasks, Claude scheduled routines, or local `cron`), you can trigger the weekly batch automatically. For Antigravity, paste one of these prompts after filling in `<YOUR_TIMEZONE>`, `<DRIVE_FOLDER_ID>`, and `<SPREADSHEET_ID>`:
+Fill in `<YOUR_TIMEZONE>`, `<DRIVE_FOLDER_ID>`, and `<SPREADSHEET_ID>` and paste this prompt into Antigravity (or drop the `/schedule` prefix for ChatGPT scheduled tasks, Claude scheduled routines, or local `cron`):
 
-- **One combined Long synthesis episode per week:**
-  ```text
-  /schedule the weekly tracker batch to run every Saturday at 2am (<YOUR_TIMEZONE>) in a fresh conversation. Use Drive folder <DRIVE_FOLDER_ID> and Google Sheet <SPREADSHEET_ID> (tabs Tracker and Queue). Resume any unfinished work from previous batches first. Process all outstanding PDFs in the Tracker tab, generating one combined Long synthesis episode (~21 min). Update each delivered row's Processed cell to TRUE only after verified private Drive delivery. Return a summary with listening links, transcript links, measured duration, and any failures or blocked URLs. If there are no unprocessed papers and no unfinished work, finish immediately. Never use paid API capacity.
-  ```
-- **One Medium episode per pending PDF:**
-  ```text
-  /schedule the weekly tracker batch to run every Saturday at 2am (<YOUR_TIMEZONE>) in a fresh conversation. Use Drive folder <DRIVE_FOLDER_ID> and Google Sheet <SPREADSHEET_ID> (tabs Tracker and Queue). Resume any unfinished work from previous batches first. Process all outstanding PDFs in the Tracker tab in row order, generating one Medium episode (~10 min) per paper. Update each row's Processed cell to TRUE after its verified delivery. Return a summary with listening links, durations, and any failures. If there are no unprocessed papers and no unfinished work, finish immediately. Never use paid API capacity.
-  ```
+```text
+/schedule the weekly tracker batch to run every Saturday at 2am (<YOUR_TIMEZONE>) in a fresh conversation. Use Drive folder <DRIVE_FOLDER_ID> and Google Sheet <SPREADSHEET_ID> (tabs Tracker and Queue). Resume any unfinished work from previous batches first. Process all outstanding PDFs in the Tracker tab, generating one combined Long synthesis episode (~21 min). Update each delivered row's Processed cell to TRUE only after verified private Drive delivery. Return a summary with listening links, transcript links, measured duration, and any failures or blocked URLs. If there are no unprocessed papers and no unfinished work, finish immediately. Never use paid API capacity.
+```
 
-*(For Claude Code, Codex, or local servers, you can trigger the same prompt on a weekly `cron` / `launchd` schedule or via your platform's scheduled tasks.)*
+*(Swap "one combined Long synthesis episode" for "one Medium episode per paper" if you prefer individual episodes.)*
 
 ---
 
