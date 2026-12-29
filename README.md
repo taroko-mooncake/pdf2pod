@@ -1,6 +1,6 @@
 # pdf2pod — AI Podcast Workflow
 
-Turn research papers, arXiv/DOI links, local PDF folders, or a Google Sheets reading tracker into private, single-narrator British English audio essays—with source-verified evidence ledgers, optional independent critical assessment, resumable audio checkpoints, and **Free Tier Gemini TTS** narration.
+Turn research papers, arXiv/DOI links, local PDF folders, or a Google Sheets reading tracker into private, single-narrator audio essays—with source-verified evidence ledgers, optional independent critical assessment, resumable audio checkpoints, and **Free Tier Gemini TTS** narration.
 
 Works with **any AI assistant** for paper analysis and script writing (**Claude / Claude Code**, **ChatGPT / OpenAI Codex**, **Google Antigravity**, **Cursor**, **Gemini CLI**, or web chat UIs), while using a Free Tier **Gemini API key** solely for text-to-speech (`gemini-3.1-flash-tts-preview`) via a zero-dependency Python script.
 
@@ -52,18 +52,18 @@ Works with **any AI assistant** for paper analysis and script writing (**Claude 
    python3 scripts/podcast.py check
    ```
 4. Ask your AI assistant:
-   > Follow `.agents/skills/research-podcast/SKILL.md` in Local Mode. Read `https://arxiv.org/pdf/2206.07697`, build the evidence ledger and verified medium script in `jobs/mace/`, and render `episode.mp3` with `python3 scripts/podcast.py render jobs/mace Kore`.
+   > Follow `.agents/skills/research-podcast/SKILL.md` in Local Mode. Read `https://arxiv.org/pdf/2206.07697`, build the evidence ledger and verified medium script in `jobs/mace/`, and render `episode.mp3` with `python3 scripts/podcast.py render jobs/mace Aoede`.
 
 ### 2. Claude.ai / ChatGPT Web (with Google Drive Connector or File Upload)
 
 1. Connect **Google Drive** in Claude or ChatGPT settings (so it can read your `pdf2pod` Drive folder and `Tracker` Google Sheet directly), **or** upload your PDF(s) directly in chat alongside `.agents/skills/research-podcast/SKILL.md`.
 2. Ask Claude or ChatGPT:
-   > Follow the attached `SKILL.md` (Write for the ear + Verify before narration). Read the pending PDFs from my `pdf2pod` Google Drive folder / `Tracker` sheet (or the attached PDFs) and produce an `evidence_ledger.md`, `transcript.md`, and a clean `spoken.txt` (sections of 180–300 words separated by `---PART---`, no links or markdown).
+   > Follow the attached `SKILL.md` (Write for the ear + Verify before narration). Read the pending PDFs from my `pdf2pod` Google Drive folder / `Tracker` sheet (or the attached PDFs) and produce an `evidence_ledger.md`, `transcript.md`, and a clean `spoken.txt` (sections of 180–260 words separated by `---PART---`, no links or markdown).
 3. Save the generated `spoken.txt` locally into a folder such as `jobs/my-paper/spoken.txt` (or let a write-capable Drive/MCP integration save it directly) and render the MP3 with your Free Tier Gemini API key:
    ```bash
    export GEMINI_API_KEY="your-free-tier-gemini-api-key"
    while [ ! -f jobs/my-paper/episode.mp3 ]; do
-     python3 scripts/podcast.py render jobs/my-paper Kore || break
+     python3 scripts/podcast.py render jobs/my-paper Aoede || break
      sleep 22
    done
    ```

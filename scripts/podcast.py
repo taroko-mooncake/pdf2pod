@@ -51,7 +51,7 @@ def plan(items, done):
         yield [key, "skip" if key in seen else "queued"]
         seen.add(key)
 
-def render(folder, voice="Kore"):
+def render(folder, voice="Aoede"):
     d = Path(folder)
     parts = [x.strip() for x in re.split(r"(?m)^---PART---\s*$",
         (d / "spoken.txt").read_text(encoding="utf-8")) if x.strip()]
@@ -60,8 +60,8 @@ def render(folder, voice="Kore"):
     url = API_BASE + MODEL + ":generateContent"
     chunks = []
     for i, p in enumerate(parts):
-        prompt = ("Read only the following passage verbatim in a measured, natural British English "
-                  "documentary voice, about 145 words per minute. No introduction.\n\n" + p)
+        prompt = ("Read only the following passage verbatim in a clear, steady, measured documentary voice, "
+                  "about 145 words per minute with light, natural pauses. No introduction.\n\n" + p)
         body = json.dumps({"contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {
             "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}).encode()

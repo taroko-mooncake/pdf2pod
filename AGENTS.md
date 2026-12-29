@@ -1,6 +1,6 @@
 # pdf2pod — Agent Instructions
 
-This repository turns research papers (PDFs, arXiv/DOI links, folders, or a Google Sheets reading tracker) into private single-narrator British English audio essays using any AI assistant for analysis/writing and Free Tier Gemini TTS (`gemini-3.1-flash-tts-preview`) for narration.
+This repository turns research papers (PDFs, arXiv/DOI links, folders, or a Google Sheets reading tracker) into private single-narrator audio essays using any AI assistant for analysis/writing and Free Tier Gemini TTS (`gemini-3.1-flash-tts-preview`) for narration.
 
 ## Where the Full Workflow Lives
 - Read and follow the complete runbook in [`.agents/skills/research-podcast/SKILL.md`](.agents/skills/research-podcast/SKILL.md).
