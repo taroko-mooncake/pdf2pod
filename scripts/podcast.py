@@ -1,8 +1,34 @@
 import base64, hashlib, json, os, re, shutil, subprocess, sys, urllib.request, urllib.error
 from pathlib import Path
 
-MODEL = "gemini-3.1-flash-tts-preview"
+REPO_ROOT = Path(__file__).resolve().parent.parent
 API_BASE = "https://generativelanguage.googleapis.com/v1beta/models/"
+
+_BUILTIN_DEFAULTS = {
+    "model": "gemini-3.1-flash-tts-preview",
+    "voice": "Aoede",
+    "wpm": 145,
+    "prompt": (
+        "Read only the following passage verbatim in a clear, steady, measured documentary voice, "
+        "about 145 words per minute with light, natural pauses. No introduction."
+    ),
+}
+
+def load_defaults():
+    cfg = dict(_BUILTIN_DEFAULTS)
+    defaults_path = REPO_ROOT / "defaults.json"
+    if defaults_path.is_file():
+        cfg.update(json.loads(defaults_path.read_text(encoding="utf-8")))
+    config_path = REPO_ROOT / "config.json"
+    if config_path.is_file():
+        user_cfg = json.loads(config_path.read_text(encoding="utf-8"))
+        for key in ("voice", "prompt", "wpm"):
+            if user_cfg.get(key):
+                cfg[key] = user_cfg[key]
+    return cfg
+
+DEFAULTS = load_defaults()
+MODEL = DEFAULTS["model"]
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
@@ -27,15 +53,17 @@ def check():
         print("PDF text extractor OK: pdftotext")
     else:
         print("Optional tool not found: pdftotext (install poppler-utils if extracting PDFs in shell)")
+    cfg = load_defaults()
+    print(f"TTS defaults: model={cfg['model']}, voice={cfg['voice']}, wpm={cfg['wpm']}")
     headers = {}
     api_key = get_api_key()
     if api_key:
         headers["x-goog-api-key"] = api_key
-    req = urllib.request.Request(API_BASE + MODEL, headers=headers)
+    req = urllib.request.Request(API_BASE + cfg["model"], headers=headers)
     try:
         with urllib.request.urlopen(req, timeout=30) as resp:
             info = json.load(resp)
-            print(f"Gemini TTS API OK: {info.get('displayName', MODEL)} (HTTP {resp.status}, metadata check only)")
+            print(f"Gemini TTS API OK: {info.get('displayName', cfg['model'])} (HTTP {resp.status}, metadata check only)")
     except urllib.error.HTTPError as e:
         raise SystemExit(f"Gemini API check failed (HTTP {e.code}). Set GEMINI_API_KEY (or GEMINI_TTS_RAW_KEY) to a valid Free Tier Gemini API key.") from None
 
@@ -51,21 +79,23 @@ def plan(items, done):
         yield [key, "skip" if key in seen else "queued"]
         seen.add(key)
 
-def render(folder, voice="Aoede"):
+def render(folder, voice=None):
+    cfg = load_defaults()
+    voice = voice or cfg["voice"]
+    model = cfg["model"]
     d = Path(folder)
     parts = [x.strip() for x in re.split(r"(?m)^---PART---\s*$",
         (d / "spoken.txt").read_text(encoding="utf-8")) if x.strip()]
     if not parts or any(len(p.split()) > 350 for p in parts):
         raise SystemExit("Split at paragraph boundaries into sections of <=350 words")
-    url = API_BASE + MODEL + ":generateContent"
+    url = API_BASE + model + ":generateContent"
     chunks = []
     for i, p in enumerate(parts):
-        prompt = ("Read only the following passage verbatim in a clear, steady, measured documentary voice, "
-                  "about 145 words per minute with light, natural pauses. No introduction.\n\n" + p)
+        prompt = cfg["prompt"] + "\n\n" + p
         body = json.dumps({"contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {
             "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}).encode()
-        path = d / (digest(MODEL.encode() + body) + ".pcm")
+        path = d / (digest(model.encode() + body) + ".pcm")
         if not path.exists():
             headers = {"Content-Type": "application/json"}
             api_key = get_api_key()

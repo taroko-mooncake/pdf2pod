@@ -1,0 +1,6 @@
+{
+  "model": "gemini-3.1-flash-tts-preview",
+  "voice": "Aoede",
+  "wpm": 145,
+  "prompt": "Read only the following passage verbatim in a clear, steady, measured documentary voice, about 145 words per minute with light, natural pauses. No introduction."
+}

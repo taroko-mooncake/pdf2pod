@@ -12,8 +12,10 @@ Works with **any AI assistant** for paper analysis and script writing (**Claude 
 .
 ├── AGENTS.md                                    # Universal agent entrypoint (Codex, Cursor, Antigravity, etc.)
 ├── CLAUDE.md                                    # Claude Code automatic entrypoint
+├── defaults.json                                # Single source of truth for TTS model, voice, pace, and narration prompt
 ├── scripts/
-│   └── podcast.py                               # Zero-dependency planner + Gemini TTS / FFmpeg renderer
+│   ├── podcast.py                               # Zero-dependency planner + Gemini TTS / FFmpeg renderer
+│   └── tracker.py                               # XLSX Tracker reader and exact-URL Processed=TRUE updater
 ├── .agents/
 │   ├── environment.json                         # Auto-installs ffmpeg & poppler-utils in cloud VMs
 │   └── skills/
